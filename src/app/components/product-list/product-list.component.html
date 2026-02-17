@@ -1,0 +1,39 @@
+<div class="page">
+  <h1 class="page-title">Онлайн магазин</h1>
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of products" (click)="goToDetails(product.id)">
+      <div class="image-wrapper">
+        <img [src]="product.image" [alt]="product.name" />
+      </div>
+      <div class="product-content">
+        <h2 class="product-name">{{ product.name }}</h2>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-meta">
+          <div class="price">{{ product.price }} тг</div>
+          <div class="rating">
+            <div class="stars">
+              <span
+                *ngFor="let star of stars; index as i"
+                class="star"
+                [class.filled]="i < getFilledStars(product.rating)"
+              >
+                ★
+              </span>
+            </div>
+            <span class="rating-value">{{ product.rating }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-actions">
+        <button class="share-button" (click)="shareWhatsApp($event, product)">
+          <img src="/WhatsApp.svg" alt="WhatsApp" />
+          <span>WhatsApp</span>
+        </button>
+        <button class="share-button" (click)="shareTelegram($event, product)">
+          <img src="/Telegram_2019_Logo.svg" alt="Telegram" />
+          <span>Telegram</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
